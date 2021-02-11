@@ -1,6 +1,3 @@
-Getting Started with Atrium
-===========================
-
 Introduction
 ------------
 Atrium is a firmware for the ESP family of devices from Espressif. Its
@@ -64,7 +61,7 @@ Mini:
 visible below. If you get an error, make sure you use the right
 character device - i.e. change /dev/ttyUSB0 to /dev/ttyUSB1 etc..
 
-blog-chipid.png
+![esp8266 chip id](https://github.com/maierkomor/atrium/blog-chipid.png)
 
 2) Erase the device. Be sure to have a backup of its flash, in case you
 want to restore it after testing Atrium. To erase its flash execute:
