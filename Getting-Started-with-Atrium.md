@@ -227,4 +227,4 @@ commands with `help -l`. To view the help page execute `<command> -h` or
 `help <command>`.
 
 If you have comments or find a bug, post it on
-https://www.githup.com/maierkomor/atrium.
+https://www.github.com/maierkomor/atrium.
