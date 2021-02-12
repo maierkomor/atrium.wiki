@@ -36,6 +36,7 @@ Set the hardware up as shown in the picture below. the LED is driven by
 the board. The button must be attached to ground and GPIO x which is
 labeled D5. Finally, attach the board with the USB cable to your laptop.
 
+![sample hardware setup on a breadboard](https://user-images.githubusercontent.com/38068230/107715098-d191fb00-6cce-11eb-809e-b8816e1d363a.jpg)
 
 Linux setup
 -----------
