@@ -61,7 +61,7 @@ Mini:
 visible below. If you get an error, make sure you use the right
 character device - i.e. change /dev/ttyUSB0 to /dev/ttyUSB1 etc..
 
-![esp8266 chip id](https://github.com/maierkomor/atrium/blog-chipid.png)
+![esp8266 chip id](https://user-images.githubusercontent.com/38068230/107714581-d0ac9980-6ccd-11eb-8d6c-4ff468821efb.png)
 
 2) Erase the device. Be sure to have a backup of its flash, in case you
 want to restore it after testing Atrium. To erase its flash execute:
@@ -74,6 +74,8 @@ Therefore execute:
 ```
 esptool --port /dev/ttyUSB0 write_flash 0x0 boot-esp8266@0x0000.bin 0x8000 ptable-esp8266_4m@0x8000.bin 0x10000 atrium-app1@0x10000.bin
 ```
+
+![flashing Atrium](https://user-images.githubusercontent.com/38068230/107714651-f46fdf80-6ccd-11eb-86e0-a6ae57d853b7.png)
 
 Hardware configuration
 ----------------------
@@ -101,7 +103,7 @@ hwconf set button[0].pull_mode 3
 hwconf set button[0].name button@14
 ```
 These magic words tell Atrium that there is a button at GPIO 14 and that
-it should be driven with the interal pull-up resistor.
+it should be driven with the internal pull-up resistor.
 
 2) Next configure the LED.
 ```
@@ -113,6 +115,9 @@ hwconf set led[0].name led@5
 3) Check that your configuarion is complete by executing `hwconf json`.
 Compare it with the picture below and save it to NVS (non-volatile
 storage).
+
+![output of hwconf json](https://user-images.githubusercontent.com/38068230/107714772-2123f700-6cce-11eb-9e4c-5705f6507c43.png)
+
 ```
 hwconf write
 ```
@@ -135,6 +140,8 @@ Making use of the hardware
 Now we have a button and a LED to play with. First let's take a look
 what actions and events these devices provice on Atrium. Therefore,
 execute `event -l` and `action -l`. The output should be a seen below:
+
+![examples of actions and events](https://user-images.githubusercontent.com/38068230/107714887-57617680-6cce-11eb-8362-925a96b94974.png)
 
 As we can see the button creates events when it gets pressed and
 released and also creates events when released that tell how long it was
@@ -169,6 +176,8 @@ hwconf set relay[0].config 0
 hwconf set relay[0].name relay@5
 hwconf set relay[0].min_itv 1000
 ```
+
+![update hardware configuration](https://user-images.githubusercontent.com/38068230/107714946-7eb84380-6cce-11eb-9dbe-5f5011364bb4.png)
 
 To activate this configuration write it to NVS and reboot:
 
