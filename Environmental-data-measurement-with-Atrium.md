@@ -34,13 +34,18 @@ The test setup for this demo looks like this: there are 3 DS18B20 attached to a 
 
 To configure the hardware execute `hwconf set onewire.gpio 4` on the device's serial console and store the config with `hwconf write`. After that you need to `reboot` to activate the configuration.
 
-[[ow_scan.png]]
+[[ow_hwconf.png]]
 
 Then you need to scan for the attached 1-wire devices once, unless you
 want to manually configure them in the config. For this you can also
-enable debugging of the one-wire module using `debug -e owb`.  After
-scanning for the devices, you can find their provided actions in the
+enable debugging of the one-wire module using `debug -e owb`.  
+
+[[ow_scan.png]]
+
+After scanning for the devices, you can find their provided actions in the
 list of actions.  Just type `action -l` to see them.
+
+[[ow_actionl.png]]
 
 If you want, you can set names for the individual devices. E.g. use
 `config set owdevices[0].name outside` to set the name of the first
@@ -89,6 +94,7 @@ timer to thie `wifi`station_up` event, so that sampling only begins when
 WiFi is up and running. To see the sensor measurement values, type
 `webdata`.
 
+[[ow-webdata.png]]
 
 Setting up up a Bosch sensor
 ============================
