@@ -106,3 +106,17 @@ data are available and will be passed on to MQTT or Influx with the
 relevant actions.
 
 [[blog-bme.png]]
+
+
+Visualization
+=============
+Once the data has been sent to your MQTT server or Influx DB, you can
+use off-the shelve tools to visualize the data. See below the
+screenshots of smartphone apps for MQTT and Grafana. The MQTT screenshot
+show the measurement in my home for various rooms and the state of my
+S20 smart-sockets. The Grafana shot visualizes the time-plot of the
+sensor data that is recorded be an Influx DB in an raspberry pi.
+
+[[grafana.png]]
+
+[[mqtt.png]]
