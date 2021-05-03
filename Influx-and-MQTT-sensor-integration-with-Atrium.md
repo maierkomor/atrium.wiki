@@ -30,7 +30,12 @@ Setting up a 1-Wire bus with serveral DS18B20
 =============================================
 To setup a 1-wire bus with several DS18B20, attach the sensors in parallel, and add a single 5k Ohm resistor between the signal line of the 1-wire bus and its supply. Currently, only active mode is supported. Parasite mode which does not require a dedicated supply may be added later.
 
+[[ds18b20-setup0.jpg]]
+
 The test setup for this demo looks like this: there are 3 DS18B20 attached to a D1 Mini on a breadboard. The signal line is connected to GPIO4 and the 1-wire bus requires a 5k Ohm resistor between 5V and the 1-Wire line.
+
+[[ds18b20-setup1.jpg]]
+[[ds18b20-setup2.jpg]]
 
 To configure the hardware execute `hwconf set onewire.gpio 4` on the device's serial console and store the config with `hwconf write`. After that you need to `reboot` to activate the configuration.
 
