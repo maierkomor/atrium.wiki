@@ -133,6 +133,6 @@ then the value of the humidity measurement is shown, as visible on the
 last picture:
 
 [[ pic/14seg-clock.jpg ]]
-[[ pic/14seg-humi-t.jpg ]]
-[[ pic/14seg-humi-v.jpg ]]
+[[ pic/14seg-humid-t.jpg ]]
+[[ pic/14seg-humid-v.jpg ]]
 
