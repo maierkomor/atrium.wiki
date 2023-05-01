@@ -1,0 +1,107 @@
+init`done (1x, 248ns) =>
+        swledr!off ()
+        swledg!off ()
+        swledb!off ()
+        hss!on ()
+wifi`station_up (3x, 6827ns) =>
+        udns!init_mdns ()
+        mqtt!start ()
+        syslog!start ()
+wifi`station_down (0x, 0ns) =>
+        udns!wifi_down ()
+syslog`msg (27x, 20292ns) =>
+        syslog!send ()
+action`trigger (0x, 0ns) =>
+        action!execute ()
+rotenc`released (0x, 0ns) =>
+rotenc`pressed (0x, 0ns) =>
+rotenc`short (0x, 0ns) =>
+        display!set_mode ()
+rotenc`med (0x, 0ns) =>
+        display!set_mode (time)
+rotenc`left (41x, 908ns) =>
+        red!off ()
+        green!off ()
+        blue!off ()
+        red!dec () [disabled]
+        green!dec () [disabled]
+        blue!dec () [disabled]
+rotenc`right (196x, 4190ns) =>
+        red!restore ()
+        green!restore ()
+        blue!restore ()
+        red!inc () [disabled]
+        green!inc () [disabled]
+        blue!inc () [disabled]
+btnr`released (3x, 192ns) =>
+        btnr!up ()
+btnr`pressed (4x, 168ns) =>
+        btnr!down ()
+btnr`short (2x, 236ns) =>
+        sm!set (ui)
+        sm!set (ui) [disabled]
+        sm!set (ui:red) [disabled]
+        sm!set (ui:red) [disabled]
+btnr`med (0x, 0ns) =>
+        led!set (appled:twice)
+        red!backup ()
+btnr`long (0x, 0ns) =>
+btng`released (2x, 169ns) =>
+        btng!up ()
+btng`pressed (2x, 116ns) =>
+        btng!down ()
+btng`short (2x, 293ns) =>
+        sm!set (ui)
+        sm!set (ui:green) [disabled]
+        sm!set (ui) [disabled]
+        sm!set (ui:green) [disabled]
+btng`med (0x, 0ns) =>
+        led!set (appled:twice)
+        green!backup ()
+btng`long (0x, 0ns) =>
+btnb`released (2x, 121ns) =>
+        btnb!up ()
+btnb`pressed (2x, 115ns) =>
+        btnb!down ()
+btnb`short (2x, 183ns) =>
+        sm!set (ui)
+        sm!set (ui:blue) [disabled]
+        sm!set (ui:blue) [disabled]
+        sm!set (ui) [disabled]
+btnb`med (0x, 0ns) =>
+        led!set (appled:twice)
+        blue!backup ()
+btnb`long (0x, 0ns) =>
+mqtt`update (0x, 0ns) =>
+system`procwifi (0x, 0ns) =>
+        system!procwifi ()
+webtmr`started (1x, 0ns) =>
+webtmr`stopped (0x, 0ns) =>
+webtmr`timeout (688x, 46us) =>
+        bme280!sample ()
+ui:main`enter (4x, 0ns) =>
+ui:main`exit (3x, 0ns) =>
+ui:red`enter (1x, 211ns) =>
+        swledr!on ()
+        display!set_mode (red)
+ui:red`exit (1x, 34ns) =>
+        swledr!off ()
+        display!set_mode (time)
+ui:green`enter (1x, 182ns) =>
+        swledg!on ()
+        display!set_mode (green)
+ui:green`exit (1x, 52ns) =>
+        swledg!off ()
+        display!set_mode (time)
+ui:blue`enter (1x, 130ns) =>
+        swledb!on ()
+        display!set_mode (blue)
+ui:blue`exit (1x, 38ns) =>
+        swledb!off ()
+        display!set_mode (time)
+amblight`high (1x, 237ns) =>
+        dim!set (0)
+amblight`low (0x, 0ns) =>
+        red!restore ()
+        green!restore ()
+        blue!restore ()

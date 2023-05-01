@@ -1,0 +1,26 @@
+digraph rgb_state_machine {
+
+	node [shape=record];
+
+	D[label="{default|rotenc`left : red!restore\lrotenc`left : green!restore\lrotenc`left : blue!restore\lrotenc`right : dim!off}"];
+	R[color=red; label="{red|rotenc`left : red!dec\lrotenc`right : red!inc}"];
+	G[color=green; label="green|rotenc`left : green!dec\lrotenc`right : green!inc}"];
+	B[color=blue; label="blue|rotenc`left : blue!dec\lrotenc`right : blue!inc}"];
+
+	D->R	[ label = "red`short" ];
+	D->G	[ label = "green`short" ];
+	D->B	[ label = "blue`short" ];
+	R->D	[ label = "red`short" ];
+	G->D	[ label = "green`short" ];
+	B->D	[ label = "blue`short" ];
+	
+	R->G	[ label = "green`short" ];
+	R->B	[ label = "blue`short" ];
+
+	G->R	[ label = "red`short" ];
+	G->B	[ label = "blue`short" ];
+
+	B->R	[ label = "red`short" ];
+	B->G	[ label = "green`short" ];
+
+}

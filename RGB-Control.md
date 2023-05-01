@@ -19,6 +19,8 @@ Demo hardware
 -------------
 The RGB-Control board provides:
 - an ESP32
+- an interface for a BME280 module with I2C interface
+- an interface for an OLED display with I2C interface
 - 3 low-side MOSFETs
 - a high-side MOSFET
 - a current sensor
@@ -26,8 +28,6 @@ The RGB-Control board provides:
 - a rotary-encoder
 - 3 push-buttons with LEDs
 - additional status LEDs
-- an interface for a BME280 module 
-- an interface for an OLED display
 - a debug and flashing UART interface
 
 [[pic/rgbctrl-annotated.jpg]]
@@ -36,99 +36,100 @@ Below you can see how to configure the Atrium firmware without
 writing a single line of code to provide a user-interface for adjusting
 an RGB strip interactively, using the display, the buttons, and the
 rotary encoder. This is done by setting up a state-machine that
-routes events of the rotary encoder and buttons to either of the 3 PWM
-drivers for the RGB low-side MOSFETs. The adjusted value can be observed
-on the display in parallel.
+routes events of the rotary encoder and buttons to each of the 3 PWM
+drivers for the RGB low-side MOSFETs. Adjusting the values can be
+observed on the display in parallel.
 
 Setup Procedures
 ----------------
-- wiring setup for flashing
 - flashing the Atrium firmware
+- initial WiFi configuraton
 - configuring drivers
 - runtime setup
 
 
-Connecting the target to the PC:
---------------------------------
-1) make sure your UART adapter is in 3.3V mode
-2) connect GND
-3) connect TX to RX and RX to TX
-4) supply power either via the 3.3V pin on the UART console header or
-via the 12V supply screw terminal
-
-
 Flashing Atrium
 ---------------
-To flash the Atrium firmware the ESP32 must be brought into flashing
-mode. For the RGB-Control board this is done, by shorting the boot
-jumper and pressing the reset button before every flash command.
+The binary distribution of Atrium provides 2 script to flash an ESP
+device. One for initial setup called `flash-atrium.sh` that flashes
+the bootloader, the partition table, and the application. This script
+will also erase the complete device before flashing the images.
 
-Before flashing Atrium the first time, it is advice to perform a full
-flash erase on the device. Be sure to have a backup of the flash in case
-you want to restore the original flash after testing Atrium. To erase
-the flash execute the following command:
+The second one is called `update-atrium.sh`, which will only update the
+application image and keep everything else in place, including the
+configuration.
+
+Updating can also be performe over-the-air (OTA) via telnet
+http/ftp/tftp download or via http upload using the integtated web
+server if approriate `.html` pages are on the device.
+
+For initial flashing of an ESP32 with 4MB of flash, run:
 ```
-esptool erase_flash
+$ ./flash-atrium.sh esp32_4m
 ```
 
-You can either perform a full flash of all partitions with one command
-or flash the individual partitions with separate commands as show below.
-For a full flash of all partitions execute the follwing command:
+
+Initial network configuration
+-----------------------------
+Before being able to contact an Atrium device via MQTT or telnet, its
+WiFi settings must be configured appropriately. As this configuration
+is common to all Atrium devices, it is recommended to prepare this
+configuration with the config tool `atriumcfg`, so that you can
+distribute it afterwards easily to multiple devices either as hex-dump
+or directly as an partition upload.
+
+But it is even easier to perform the WiFi configuration on the device
+with a serial console.
+
+The on-target configuation steps are as follows:
 ```
-esptool write_flash 0x0000 boot-esp32@0x0000.bin 0x8000 ptable-esp32@0x8000.bin 0x100000 atrium.bin
+> config set nodename <name-of-the-device>
+> config set station.ssid <SSID-of-WiFi>
+> config set station.pass <PSK-of-WiFi>
+> config set station.activate true
+> config add dns_server <dns-ip-address>
+> config set domainname <domain-name>
+> config set sntp_server <sntp-server-name-or-IP>
+# optionally
+> config set mqtt.uri mqtt://<mqtt-host>:1883
+> config set mqtt.enable true
+# write the configuartion to the non-volatile storage
+> config write my-wifi.cfg
 ```
 
-The separate flash commands are as follows:
-1) setup the partition table (only needed once)
-```
-esptool write_flash 0x8000 ptable-esp32@0x8000.bin
-```
-2) bootloader (only needed if a bootloaded update is required)
-```
-esptool write_flash 0x0000 boot-esp32@0x0000.bin
-```
-3) NVS
-The NVS partition saves non-volatile-storage across reboots and power
-cycles. It stores all configuration data. This enables Atrium
-firmaware updates to be performed independet of the configuration, and
-therefore keep the configuration persistent and share a single
-application image with multiple different hardware and software setups.
+Setting the WiFi SSID, password, and `activate` is required to
+let the device contact your network. If you omit setting its `nodename`,
+it will create a default nodename based on its MAC address. Setting the
+DNS server and domain-name is required if yout want to be able to used
+hostnames instead of IP addresses.
 
-The partition contents can be created with the atriumcfg tool or just
-initalized empty, if you want to perform the setup on the target. Below
-is an example of how to create the NVS partition image.
-```
-# set your IDF path - e.g.
-$ export IDF_PATH=/work/idf-esp32
-# start atriumcfg
-$ atriumcfg
-# Configure hardware and software in atriumcfg as shown in the next sections.
-# Create the partition:
-> genpart my-nvs.bin
-# exit atriumcfg
-> exit
+Atrium devices are also resolvable by their nodename via mDNS in a LAN that
+uses DHCP to provide an IP address to all devices in the WiFi. Just append
+`.local` to the nodename, when using HTTP or telnet to contact a Atrium device.
 
-# write nvs partition file to your ESP device
-> esptool write_flash 0x9000 my-nvs.bin
-```
-4) application
-Write the application image to its location.
-```
-esptool write_flash 0x100000 atrium.bin
-```
+Setting an SNTP server is required if you want to use execute actions
+based on date or weekday and time.
+
+Setting up MQTT is optionally and also requires that you have an MQTT
+server running on your network. This will enable you to interact with
+the Atrium device via MQTT.
 
 
 Hardware configuration
 ----------------------
-To configure the hardware you can either use the supplied NVM image, use
+To configure the hardware, you can either use a matthcing NVM image, use
 the hex-dump of the prepared config or follow the manual steps below.
 
 For manual configuration you can either use the config tool `atriumcfg`,
-which means you have to download the config to the target or you can
+which means you have to upload the config to the target (e.g. using
+telnet xxd dump or remote configuraton with `atriumctrl.py`) or you can
 perform the configuration on the target directly. If you use the config
-tool, you can omit the prefixed `hwconf` on every line, but you have to
+tool, you must omit the prefixed `hwconf` on every line, but you have to
 switch to the hardware configuration in `atriumcfg` using the `hw`
 command.
+
+Here are the command, how they are executed on the target either via
+telnet or via serial console.
 
 ```
 # configure the current measurement ADC
@@ -233,24 +234,18 @@ Below follows an example how the configured drivers can be setup with a
 state machine to allow easy user interaction for setting the RGB values
 on the LED strip and storing and restoring the related PWM values.
 ```
-# add state machine
+# add a state machine for user-interface
 > sm add ui
 
-# add states of state machine
+# add states for changing the individual colors and for general operation
 > sm add ui main
 > sm add ui red
 > sm add ui green
 > sm add ui blue
 
-# turn on/off associated led on button on state enter/exit
-> event -a ui:red`enter swledr!on
-> event -a ui:red`exit swledr!off
-> event -a ui:green`enter swledg!on
-> event -a ui:green`exit swledg!off
-> event -a ui:blue`enter swledb!on
-> event -a ui:blue`exit swledb!off
-
-# set pwm value of relevant channel when turning rotary encoder
+# Increment/decrement PWM value of relevant channel when turning rotary
+# encoder when in the relevant state. I.e. red state to modify the red
+# PWM.
 > sm on ui:red rotenc`left red!dec
 > sm on ui:red rotenc`right red!inc
 > sm on ui:green rotenc`left green!dec
@@ -258,68 +253,105 @@ on the LED strip and storing and restoring the related PWM values.
 > sm on ui:blue rotenc`left blue!dec
 > sm on ui:blue rotenc`right blue!inc
 
-# buttons in main
+# To change between the states, the buttons need to be configured. We
+# start in the main state to switch to the color-changing modes.
 > sm on ui:main btnr`short sm!set ui:red
 > sm on ui:main btng`short sm!set ui:green
 > sm on ui:main btnb`short sm!set ui:blue
 
-# buttons in red
+# In red state we want to switch to all other states.
 > sm on ui:red btnr`short sm!set ui:main
 > sm on ui:red btng`short sm!set ui:green
 > sm on ui:red btnb`short sm!set ui:blue
 
-# buttons in green
+# Same in green...
 > sm on ui:green btnr`short sm!set ui:red
 > sm on ui:green btng`short sm!set ui:main
 > sm on ui:green btnb`short sm!set ui:blue
 
-# buttons in blue
+# ... and blue.
 > sm on ui:blue btnr`short sm!set ui:red
 > sm on ui:blue btng`short sm!set ui:green
 > sm on ui:blue btnb`short sm!set ui:main
 
-# backup pwm states on exit
-> event -a ui:red`exit red!backup
-> event -a ui:green`exit green!backup
-> event -a ui:blue`exit blue!backup
-
-# set the rotary left event to turn off all channels in default mode
+# The rotary encoder should turn off the LEDs in main state.
 > sm on ui:main rotenc`left red!off
 > sm on ui:main rotenc`left green!off
 > sm on ui:main rotenc`left blue!off
 
-# set the rotary right event ot restore the saved PWM state on all channels
+# And the rotary right event hould restore the saved PWM state on all channels.
 > sm on ui:main rotenc`right red!restore
 > sm on ui:main rotenc`right green!restore
 > sm on ui:main rotenc`right blue!restore
 
-# set the dimmer step interval to 20ms
+# So that the user knows which state is active, the LED on the relevant
+# button should be activated. I.e. turn it on when entering the state,
+# and turn it off when leaving the state.
+# (This is not depicted in diagram.)
+> event -a ui:red`enter swledr!on
+> event -a ui:red`exit swledr!off
+> event -a ui:green`enter swledg!on
+> event -a ui:green`exit swledg!off
+> event -a ui:blue`enter swledb!on
+> event -a ui:blue`exit swledb!off
+
+# Switching to a different color should fade over. Therefore, set the
+# dimmer step interval to 20ms.
 > config set dim_step 20
 
-# a short click on the rotary encoder should toggle the display mode
+# The user should also be able to see different things on the dispaly.
+# Therefore, a short click on the rotary encoder should switch the
+# display to the next available mode.
 > event -a rotenc`short display!set_mode
 
-# a medium click on the rotary encoder should display the time
+# A medium click on the rotary encoder should display the time.
 > event -a rotenc`med display!set_mode time
 
-# medium pressing a color button should backup the current PWM value
+# To be able to store and restore a specific color setting, a
+# medium click on a color button should backup the current PWM value.
 > event -a btnr`med red!backup
 > event -a btng`med green!backup
 > event -a btnb`med blue!backup
 
-# medium pressing a color button should also blink the appled twice
-# so that the user gets a feedback that the value was stored to NVM
+# To have some feedback that the medium click invoked the backup, we
+# additionally set the application LED to blink twice in that situation.
 > event -a btnr`med led!set appled:twice
 > event -a btng`med led!set appled:twice
 > event -a btnb`med led!set appled:twice
 
-# store the configuration
+# After everything is configure, save the configuation...
 > config write
 
-# and reboot to activate the config
+# ... and reboot the device to activate the configuation.
 > reboot
 ```
 
-Using this setup
-----------------
+Atrium after configuration:
+---------------------------
+After configuring and rebooting the devcie, you can use `action -l` to
+list all available actions, and `event -l` to list all events an the
+actions that are associated with the events. If an action is tagged as
+`[disabled]`, then this is due to this action only being active in a
+specific state of a state-machine that is currently not active.
 
+You can list the configured actions with `action -l` which will output for
+the above configuration following listing:
+
+[[rgbctrl/actions.txt]].
+
+You can list the configured events with `event -l` which will output for
+the above configuration following listing:
+
+[[rgbctrl/events.txt]].
+
+Remote operation using MQTT:
+----------------------------
+Any action of an Atirum device can remotely be triggered via MQTT, using the
+`<nodename>/action` topic. I.e. just publish the action name and its arguments
+seperated by a space to the `action` topic of the relevant device, and the
+device will perform the action if it is connected to the same MQTT server.
+
+Similarly Lua scripts can be called remotely using MQTT. But for Lua scripts it
+is recommended to place larger scripts on the device and add them to the list
+of Lua files that should be compiled after booting (i.e. config `luafiles`).
+These scrips then can be remotely be called by their name using MQTT.
