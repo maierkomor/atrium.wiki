@@ -337,12 +337,187 @@ specific state of a state-machine that is currently not active.
 You can list the configured actions with `action -l` which will output for
 the above configuration following listing:
 
-[[rgbctrl/actions.txt]].
+```
+        all_dimmers!backup        backup dimmer and fade off
+        all_dimmers!off           backup dimmer and fade off
+        all_dimmers!restore       restore dimmer from backup
+        appled!off                led off
+        appled!on                 led on
+        appled!toggle             toggle led
+        blue!backup               backup dimmer value
+        blue!dec                  decrement dimmer value
+        blue!inc                  increment dimmer value
+        blue!off                  turn off with PWM ramp
+        blue!on                   turn on with PWM ramp
+        blue!restore              restore dimmer value
+        bme280!sample             BMP280 sample data
+        dim!set                   set dimmer(s) <d> to value <v>: arg = [<d>:]<v>
+        display!off               clock: turn off
+        display!on                clock: turn on
+        display!set_bright        set brightness to argument value
+        display!set_mode          switch to next or specified display mode
+        gpio!set                  set gpio <name>:<value>, with value=0,1,z,i,o,t
+        green!backup              backup dimmer value
+        green!dec                 decrement dimmer value
+        green!inc                 increment dimmer value
+        green!off                 turn off with PWM ramp
+        green!on                  turn on with PWM ramp
+        green!restore             restore dimmer value
+        hss!off                   led off
+        hss!on                    led on
+        hss!toggle                toggle led
+        influx!init               init influx connection
+        influx!rtdata             send runtime data
+        influx!sysinfo            send system info
+        influx!term               term influx connection
+        led!set                   set LED mode (on,off,slow,fast,once,twice)
+        lua!run                   run argument as Lua script
+        mqtt!pub_rtdata           mqtt publish data
+        mqtt!start                mqtt start
+        mqtt!stop                 mqtt stop
+        red!backup                backup dimmer value
+        red!dec                   decrement dimmer value
+        red!inc                   increment dimmer value
+        red!off                   turn off with PWM ramp
+        red!on                    turn on with PWM ramp
+        red!restore               restore dimmer value
+        sm!next                   set next state of state-machine <machine>
+        sm!set                    set state of state-machine to <machine>:<state>
+        statusled!btnpress        bind to button press event to monitor with status LED
+        statusled!btnrel          bind to button release event to monitor with status LED
+        sw!pause                  stopwatch pause/resume
+        sw!reset                  stopwatch reset
+        sw!startstop              stopwatch start/stop
+        swledb!off                led off
+        swledb!on                 led on
+        swledb!toggle             toggle led
+        swledg!off                led off
+        swledg!on                 led on
+        swledg!toggle             toggle led
+        swledr!off                led off
+        swledr!on                 led on
+        swledr!toggle             toggle led
+        syslog!send               trigger sendind dmesg to syslog
+        timer!disable             disable 'at' execution
+        timer!enable              enable 'at' execution
+        timer!toggle              toggle 'at' execution
+        webtmr!start              start this timefuse
+        webtmr!stop               stop this timefuse
+        wps!start                 start WPS
+```
 
 You can list the configured events with `event -l` which will output for
 the above configuration following listing:
 
-[[rgbctrl/events.txt]].
+```
+init`done (1x, 248ns) =>
+        swledr!off ()
+        swledg!off ()
+        swledb!off ()
+        hss!on ()
+wifi`station_up (3x, 6827ns) =>
+        udns!init_mdns ()
+        mqtt!start ()
+        syslog!start ()
+wifi`station_down (0x, 0ns) =>
+        udns!wifi_down ()
+syslog`msg (27x, 20292ns) =>
+        syslog!send ()
+action`trigger (0x, 0ns) =>
+        action!execute ()
+rotenc`released (0x, 0ns) =>
+rotenc`pressed (0x, 0ns) =>
+rotenc`short (0x, 0ns) =>
+        display!set_mode ()
+rotenc`med (0x, 0ns) =>
+        display!set_mode (time)
+rotenc`left (41x, 908ns) =>
+        red!off ()
+        green!off ()
+        blue!off ()
+        red!dec () [disabled]
+        green!dec () [disabled]
+        blue!dec () [disabled]
+rotenc`right (196x, 4190ns) =>
+        red!restore ()
+        green!restore ()
+        blue!restore ()
+        red!inc () [disabled]
+        green!inc () [disabled]
+        blue!inc () [disabled]
+btnr`released (3x, 192ns) =>
+        btnr!up ()
+btnr`pressed (4x, 168ns) =>
+        btnr!down ()
+btnr`short (2x, 236ns) =>
+        sm!set (ui)
+        sm!set (ui) [disabled]
+        sm!set (ui:red) [disabled]
+        sm!set (ui:red) [disabled]
+btnr`med (0x, 0ns) =>
+        led!set (appled:twice)
+        red!backup ()
+btnr`long (0x, 0ns) =>
+btng`released (2x, 169ns) =>
+        btng!up ()
+btng`pressed (2x, 116ns) =>
+        btng!down ()
+btng`short (2x, 293ns) =>
+        sm!set (ui)
+        sm!set (ui:green) [disabled]
+        sm!set (ui) [disabled]
+        sm!set (ui:green) [disabled]
+btng`med (0x, 0ns) =>
+        led!set (appled:twice)
+        green!backup ()
+btng`long (0x, 0ns) =>
+btnb`released (2x, 121ns) =>
+        btnb!up ()
+btnb`pressed (2x, 115ns) =>
+        btnb!down ()
+btnb`short (2x, 183ns) =>
+        sm!set (ui)
+        sm!set (ui:blue) [disabled]
+        sm!set (ui:blue) [disabled]
+        sm!set (ui) [disabled]
+btnb`med (0x, 0ns) =>
+        led!set (appled:twice)
+        blue!backup ()
+btnb`long (0x, 0ns) =>
+mqtt`update (0x, 0ns) =>
+system`procwifi (0x, 0ns) =>
+        system!procwifi ()
+webtmr`started (1x, 0ns) =>
+webtmr`stopped (0x, 0ns) =>
+webtmr`timeout (688x, 46us) =>
+        bme280!sample ()
+ui:main`enter (4x, 0ns) =>
+ui:main`exit (3x, 0ns) =>
+ui:red`enter (1x, 211ns) =>
+        swledr!on ()
+        display!set_mode (red)
+ui:red`exit (1x, 34ns) =>
+        swledr!off ()
+        display!set_mode (time)
+ui:green`enter (1x, 182ns) =>
+        swledg!on ()
+        display!set_mode (green)
+ui:green`exit (1x, 52ns) =>
+        swledg!off ()
+        display!set_mode (time)
+ui:blue`enter (1x, 130ns) =>
+        swledb!on ()
+        display!set_mode (blue)
+ui:blue`exit (1x, 38ns) =>
+        swledb!off ()
+        display!set_mode (time)
+amblight`high (1x, 237ns) =>
+        dim!set (0)
+amblight`low (0x, 0ns) =>
+        red!restore ()
+        green!restore ()
+        blue!restore ()
+```
 
 Remote operation using MQTT:
 ----------------------------
