@@ -119,7 +119,8 @@ integration, but the WS2812b strings make it also possible to have dynamic
 lighting such as the blinking lights on top of a police car, which is of course
 much more attractive than static lights that are just turned on.
 
-![Fading LED strip](pic/ws2812b-fading.mp4)
+https://github.com/maierkomor/atrium/assets/38068230/445b35c2-76b8-467d-9095-6c2731941be9
+
 
 The interesting question here is, what kind of update rate can be achieved with
 Lua running on an ESP32-C3 when driving a serious number of WS2812b color LEDs.
