@@ -119,9 +119,6 @@ integration, but the WS2812b strings make it also possible to have dynamic
 lighting such as the blinking lights on top of a police car, which is of course
 much more attractive than static lights that are just turned on.
 
-https://github.com/maierkomor/atrium/assets/38068230/b465b2fa-70f7-41f6-9d48-6dffec358e8d
-
-
 https://github.com/maierkomor/atrium/assets/38068230/786a2e9a-115b-4c5d-98ef-ba461ec51220
 
 
