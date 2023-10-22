@@ -126,7 +126,7 @@ Lua running on an ESP32-C3 when driving a serious number of WS2812b color LEDs.
 As can be seen in the clips the dynamic can be high enough so that the human eye
 doesn't recognize the changes as individual steps directly.
 
-![Dynamically flashing LEDs](pic/ws2812b-flashes.mp4)
+https://github.com/maierkomor/atrium/assets/38068230/d7d6bf48-4765-4b3e-9ade-96c068ea2387
 
 In these 2 demos 100 LEDs are getting updated at a 50ms interval rate. More
 LEDs or a lower update interval would be possible. So the performance is
