@@ -143,14 +143,14 @@ display status data or trigger actions. Lua actions can be triggered directly,
 which makes it easy to associate above described actions with buttons in an
 MQTT app, as can be seen below.
 
-[[pic/mqtt-app.jpg]]
+[[pic/mqtt-app.jpg =300x]]
 
 Configuration in the **IoT MQTT Panel** app is pretty easy. See the screenshot
 below for an example. All you need to do is trigger the action called *lua* on
 the relevant device, and provide a Lua function with arguments as a parameter
 to execute:
 
-[[pic/mqtt-config.jpg]]
+[[pic/mqtt-config.jpg =300x]]
 
 In this example the argument to the function ("w1a") , tells the function to
 operate track-switch number one into position *A*. Another button is there for
