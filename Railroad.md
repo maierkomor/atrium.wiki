@@ -119,14 +119,14 @@ integration, but the WS2812b strings make it also possible to have dynamic
 lighting such as the blinking lights on top of a police car, which is of course
 much more attractive than static lights that are just turned on.
 
-[[pic/ws2812b-fading.mp4]]
+![Fading LED strip](pic/ws2812b-fading.mp4)
 
 The interesting question here is, what kind of update rate can be achieved with
 Lua running on an ESP32-C3 when driving a serious number of WS2812b color LEDs.
 As can be seen in the clips the dynamic can be high enough so that the human eye
 doesn't recognize the changes as individual steps directly.
 
-[[pic/ws2812b-flashes.mp4]]
+![Dynamically flashing LEDs](pic/ws2812b-flashes.mp4)
 
 In these 2 demos 100 LEDs are getting updated at a 50ms interval rate. More
 LEDs or a lower update interval would be possible. So the performance is
@@ -152,7 +152,7 @@ to execute:
 
 [[pic/mqtt-config.jpg]]
 
-In this example the argument to the function ("w1a") , tells the function to
+In this example the argument to the function (`"w1a"`) , tells the function to
 operate track-switch number one into position *A*. Another button is there for
 putting it in position *B*. Of course A and B can be replace by something more
 meaningful like left and right or East and West. 
