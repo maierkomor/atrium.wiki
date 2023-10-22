@@ -121,6 +121,10 @@ much more attractive than static lights that are just turned on.
 
 https://github.com/maierkomor/atrium/assets/38068230/b465b2fa-70f7-41f6-9d48-6dffec358e8d
 
+
+https://github.com/maierkomor/atrium/assets/38068230/786a2e9a-115b-4c5d-98ef-ba461ec51220
+
+
 The interesting question here is, what kind of update rate can be achieved with
 Lua running on an ESP32-C3 when driving a serious number of WS2812b color LEDs.
 As can be seen in the clips the dynamic can be high enough so that the human eye
