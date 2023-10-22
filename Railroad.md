@@ -3,17 +3,17 @@ IOT meets Vintage Technology
 Having a boy, who caught interest in a model railroad, my wife started
 looking for a ready-to-use layout of a model railroad and also found
 a used one for a decent price. To be able to transport it, all the electric
-connections were disconnected, so it was obious that I had to invest some time
+connections were disconnected, so it was obvious that I had to invest some time
 into wiring it up again and making it work.
 
 [[pic/railroad.jpg]]
 
 Looking at it, I realized that there were wires not only for driving the trains
-on the tracks, but also for the railroad switchesa. At that point my interest
+on the tracks, but also for the railroad switches. At that point my interest
 started to grow, and I wondered if it wouldn't be nice to have a full-custom
 electronics control unit for the operating these track-switches via a tablet.
 
-**So there was the idea of having vinatage technology meeting the IOT age.**
+**So there was the idea of having vintage technology meeting the IOT age.**
 
 The past years I had invested some time in developing Atrium for exactly such
 use-cases. So Atrium provides all necessary infrastructure to bring live to
@@ -27,8 +27,8 @@ as a console. For driving the railway-switches I added an I/O-expander
 with N-channel MOSFETs that can drive the amount of current for
 switching the railways.
 
-Additonally, I included 2 channels for running WS2812b chains, which are
-multi-color LEDs on a daisy-chain wire, which could later be used to iluminate
+Additionally, I included 2 channels for running WS2812b chains, which are
+multi-color LEDs on a daisy-chain wire, which could later be used to illuminate
 different parts of the model with different colors or even blinking stuff like
 the blue or red-blue toggling lights of a police car or something similar.
 
@@ -57,7 +57,7 @@ Configuration
 -------------
 As usual, basic hardware configuring Atrium for that board is straight forward
 and does not require compiling anything. Just connect to the board, set the
-ports for I2C and GPIOs for buttons etc. for the hardware configration and
+ports for I2C and GPIOs for buttons etc. for the hardware configuration and
 configure WiFi etc. for integration into the home network.
 
 But, to make it fully operational with a internet-of-things user interface, some
@@ -74,11 +74,11 @@ device. So it is easy to distribute the configuration to multiple devices.
 Software
 --------
 As Atrium does not provide a track-switch device driver out of the box, the
-question is, if it makes sense to add one natively in C++, or if it is feasable to
+question is, if it makes sense to add one natively in C++, or if it is feasible to
 implement it in Lua. As the timing requirements of switching a track are pretty
 low, I wondered if Lua could be used for this and gave it a try.
 
-Operating a track switch is done by turning on the related low-side MOsFET for a
+Operating a track switch is done by turning on the related low-side MOSFET for a
 specific time. 250ms seems to be reasonable, as it makes sure the track
 switching has finished successfully and not having the MOSFET turned on for too
 long to cause any damage or unnecessary power-consumption.
