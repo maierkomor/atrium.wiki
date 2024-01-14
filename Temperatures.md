@@ -19,7 +19,7 @@ As it turned out that this is a useful setup, I decided to consolidate
 the different boards and make a 2-layer PCB for these applications that
 could also attach an OLED to display directly, what is being measured.
 
-[[ pic/air-sensor-front.png ]]
+[[ pic/air-sensor-front.jpg ]]
 
 PCB design for temperature monitoring
 -------------------------------------
