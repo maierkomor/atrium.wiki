@@ -30,7 +30,7 @@ The elements of the top-level configuration are:
 - `SystemConfig system`: this can be used to store information about the system hardware itself and includes configuration options for console and USB. More on this below.
 - `repeated UartConfig uart`: includes fields to set and define a logical UART `port` consisting of specific GPIOs for UART hardware channels (TX/RX), as well as control lines (CTS/RTS).
 - `AdcConfig adc`: see below
-- `TouchpadConfig touchpad` and `repeated TouchChannelConfig tp\_channel`: should be configured together. See below for details.
+- `TouchpadConfig touchpad` and `repeated TouchChannelConfig tp_channel`: should be configured together. See below for details.
 - `repeated GpioConfig gpios`: generic GPIO support. For details see below.
 - `repeated SpiBusConfig spibus`: SPI support. For details see below.
 - `repeated ButtonConfig button`: buttons support. For details see below.
@@ -47,19 +47,19 @@ The elements of the top-level configuration are:
 
 `SystemConfig system`
 ---------------------
-The fields `manufacturer`, `board\_name`, `board\_rev`, `model\_name`, and
-`model\_number` are purely for documentation purposes. I.e. you can set these
+The fields `manufacturer`, `board_name`, `board_rev`, `model_name`, and
+`model_number` are purely for documentation purposes. I.e. you can set these
 values to be able to remotely identify the hardware.
 
-`diag\_uart` is the UART tx port that the diagnostic messages should be written
+`diag_uart` is the UART tx port that the diagnostic messages should be written
 to. Set it to -1 to suppress diagnostics output on UART.
 
-`console\_rx` and `console\_tx` set the UART rx and tx channels that should be used for the system UART console.
+`console_rx` and `console_tx` set the UART rx and tx channels that should be used for the system UART console.
 
-Equivalently, `usb\_con` is to enable (default) or disable the console on the
-USB port, and `usb\_diag` to enable or suppress diagnostics on the USB port.
+Equivalently, `usb_con` is to enable (default) or disable the console on the
+USB port, and `usb_diag` to enable or suppress diagnostics on the USB port.
 
-The `cc1\_gpio` and `cc2\_gpio` define on which ADC capable GPIO ports the CC1
+The `cc1_gpio` and `cc2_gpio` define on which ADC capable GPIO ports the CC1
 and CC2 line of a USB-C connector are attached. If you set these fields, you
 can find the status of the USB connector in the `env` variables. The variable
 `cable` will be either `disconnected`, `connected` or `flipped`. Furthermore,
@@ -96,7 +96,7 @@ the `env` after the calculated value. E.g. 25 centigrade.
 -------------------------
 TODO
 
-`repeated TouchChannelConfig tp\_channel`
+`repeated TouchChannelConfig tp_channel`
 -----------------------------------------
 TODO
 
@@ -133,11 +133,11 @@ further SPI specific options:
 
 	- `txlsbfirst`: transmit LSB first
 	- `rxlsbfirst` : receive LSB first
-	- `mosi\_as\_miso` : if set 3-wire mode is enabled; i.e. MOSI is also used as MiSO
-	- `positive\_cs` : inverts the regular CS logic to CS as high
-	- `full\_duplex`: enable full duplex mode - i.e. receive while transmitting
-	- `pol\_hi` : set polarity to high
-	- `pha\_hi` : set phase to high
+	- `mosi_as_miso` : if set 3-wire mode is enabled; i.e. MOSI is also used as MiSO
+	- `positive_cs` : inverts the regular CS logic to CS as high
+	- `full_duplex`: enable full duplex mode - i.e. receive while transmitting
+	- `pol_hi` : set polarity to high
+	- `pha_hi` : set phase to high
 
 The devices on the bus can be configured individually in `repeated
 SpiDeviceConfig devices`. It is necessary to set the driver `drv` to the
@@ -163,15 +163,15 @@ Forthermore, you need to specify the GPIO port, which can also be a port on a
 supported port-extender.
 
 As relays should be operated at a limited frequency, you can also specify a
-minimum time interval in ms using `min\\_itv` that will be used to block further
+minimum time interval in ms using `min_itv` that will be used to block further
 actions for that time interval after executing an action. After the time
 interval, the next action will be accepted and executed. This can make sure
 that a sequence of actions with low latency in between (i.e. high frequency)
 will not destroy the relay.
 
 Additionally, following bits can be set in the `options` field:
-	- `active\_high`: set if the relay is attached active high.
-	- `init\_on`: set if you want to initialize the relay to on while booting.
+	- `active_high`: set if the relay is attached active high.
+	- `init_on`: set if you want to initialize the relay to on while booting.
 	- `persistent`: set if you want to keep the relay state persistent across boots. Fully persistence needs hardware support that is not available on all controllers. Devices that do not support it, may toggle the relay quickly while booting.
 	- `opendrain`: if you need to configure the GPIO port as open-drain, then set this flag.
 	- `mqtt` : if you want the relay to directly listen on MQTT request, set this bit.
@@ -182,15 +182,15 @@ Every relay needs a name that will be used for creating the associated actions.
 Furthermore, you need to specify the GPIO port, which can also be a port on a
 supported port-extender, unless you want to configure the LED for PWM dimming.
 
-For PWM dimming, you can set the PWM channel using the `pwm\_ch` field. 
+For PWM dimming, you can set the PWM channel using the `pwm_ch` field. 
 
-LEDs configured with `pwm\_ch` defined, will be listed and operated in the
-`dim` command, and the ones without `pwm\_ch` set will be in the `led` command.
+LEDs configured with `pwm_ch` defined, will be listed and operated in the
+`dim` command, and the ones without `pwm_ch` set will be in the `led` command.
 
 Additionally, following bits can be set in the `config` field:
-	- `active\_high` : set this bit if the LED is attached active high.
-	- `open\_drain` : set this bit if the port should be initialized as open drain.
-	- `init\_high` : set this bit if you want to init the LED with high level.
+	- `active_high` : set this bit if the LED is attached active high.
+	- `open_drain` : set this bit if the port should be initialized as open drain.
+	- `init_high` : set this bit if you want to init the LED with high level.
 
 LEDs that are not configured for PWM, can execute specific LED behaviors. Valid
 behaviors are: off, on, seldom, often, inverted often, inverted seldom,
@@ -330,7 +330,7 @@ The display section supports low count LED displays like 7-segment devices and
 high density matrix displays witch 24bit color depth and higher resolution transparently.
 In any case the display, if configured correctly, will display variables listed
 with the `env` command, and you can toggle between different values using the
-`display!set\_mode` action.
+`display!set_mode` action.
 
 First, you need to define `maxx` - i.e. the maximum resolution in x direction.
 Next `maxy` must be set, if you have a matrix display, or a multi line text or
