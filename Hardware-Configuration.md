@@ -109,14 +109,14 @@ be an external one that is addressable via a natively supported GPIO extender.
 Finally, you need to set how to configure this GPIO port. Therefore, several
 bits can be set in the configuration field:
 
-	- bit 1,0: gpio\_mode\_t: input, output, output\_od
-	- bit 4..2: gpio\_int\_type\_t
-		{0=none, 1=pos edge, 2=neg edge, 3=both edges}
-		{4=lolevel, 5=hilevel}: currently unused
-	- bit 5: set initial level
-	- bit 6: init level
-	- bit 7: pull-up enable
-	- bit 8: pull-down enable
+- bit 1,0: gpio\_mode\_t: input, output, output\_od
+- bit 4..2: gpio\_int\_type\_t
+	{0=none, 1=pos edge, 2=neg edge, 3=both edges}
+	{4=lolevel, 5=hilevel}: currently unused
+- bit 5: set initial level
+- bit 6: init level
+- bit 7: pull-up enable
+- bit 8: pull-down enable
 
 
 `repeated SpiBusConfig spibus`
@@ -131,13 +131,13 @@ optionally `wp` and `hold`. If you want to enable DMA, you must also set the
 appropriate DMA channels for this. The `options` field is used to provided
 further SPI specific options:
 
-	- `txlsbfirst`: transmit LSB first
-	- `rxlsbfirst` : receive LSB first
-	- `mosi_as_miso` : if set 3-wire mode is enabled; i.e. MOSI is also used as MiSO
-	- `positive_cs` : inverts the regular CS logic to CS as high
-	- `full_duplex`: enable full duplex mode - i.e. receive while transmitting
-	- `pol_hi` : set polarity to high
-	- `pha_hi` : set phase to high
+- `txlsbfirst`: transmit LSB first
+- `rxlsbfirst` : receive LSB first
+- `mosi_as_miso` : if set 3-wire mode is enabled; i.e. MOSI is also used as MiSO
+- `positive_cs` : inverts the regular CS logic to CS as high
+- `full_duplex`: enable full duplex mode - i.e. receive while transmitting
+- `pol_hi` : set polarity to high
+- `pha_hi` : set phase to high
 
 The devices on the bus can be configured individually in `repeated
 SpiDeviceConfig devices`. It is necessary to set the driver `drv` to the
