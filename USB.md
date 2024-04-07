@@ -154,8 +154,9 @@ or bigger parts that include multiple devices.
 
 I found the following ones that I have used and plan to reuse:
 
-1) ESD401 from TI: a single device for a pair of data lines. Works well for
-micro-USB connectors (see layout proposal from the data-sheet below).
+1) ESD401 from TI: a device for a single data line. It works well for
+micro-USB connectors (see layout proposal from the data-sheet below). I also
+use it for 1-wire busses.
 
 [[pic/esd401-layout.png]]
 
@@ -272,10 +273,10 @@ connector.
 Therefore, you have 3 options:
 1) Connect only one pair of data line pins of the USB-C socket to the micro-controller.
 2) Short the DP1/DP2 and DN1/DN2 pins directly at the USB-C socket together.
-3) Place a USB data-line MUX on the board and connect both pairs from the
-connector to the selectable side of the MUX and the other side to the
-micro-controller and use a GPIO to switch to the correct DN/DP pair based on
-the information provided via the CCx lines.
+3) Place a USB data-line MUX (e.g. T3USB221) on the board and connect both
+pairs from the connector to the selectable side of the MUX and the other side
+to the micro-controller and use a GPIO to switch to the correct DN/DP pair
+based on the information provided via the CCx lines.
 
 The trade-offs of these decisions are as follows:
 1) If you only connect one pair, the cable orientation will matter if you want
@@ -313,6 +314,18 @@ therefore I recommend this approach, as it worked for me on several boards.
 over-engineered way to solve the problem.  It requires that software determines
 the plug orientation and set the USB MUX accordingly, to make sure the correct
 data pair is routed to the micro-controller.
+
+Below is a schematic of a T3USB221 USB MUX. The enable and select lines should
+be pulled down to assume a default level that enables the USB and connects the
+uC to the data lines of the unflipped plug. As an alternative, you can connect
+those pins to GPIO45 and GPIO46 of the ESP32-S3, which have pull-downs enabled
+during power-up. Like this you can omit the 10k resistors.
+
+[[pic/usb-mux-schem.png]]
+
+Anyway, after power-up the CCx lines must be evaluated to determine the
+orientation of the plug and switch over to the other pair of data lines, in
+case the plug is flipped.
 
 Of course this kind of software magic can only work if the firmware already has
 been flashed to the target. I.e. the default MUX setting must match the plug
