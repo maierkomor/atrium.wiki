@@ -349,7 +349,7 @@ wrongly placed the noise cancelling capacitors (22pF in that case) close to the
 connector. But the are well below the limit of the Intel recommendation of
 50pF.
 
-[[pic/air-sensor-2d.jpg]]
+[[pic/air-sensor-2d.png]]
 
 Furthermore, you can see that the traces are routed in parallel without any
 sharp angles, and the distance between the connector and the micro-controller
