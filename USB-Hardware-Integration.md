@@ -1,12 +1,12 @@
 USB integration for Makers
 ==========================
 USB is so versatile and wide-spread concerning its products and use-cases and
-works so will in most situation that I never thought about the implementation
+works so well in most situation that I never thought about the implementation
 complexity until I designed PCBs with USB myself for hobby projects.
 
 The board below has an ESP32-C3 (blue), an USB-C connector (green), auxiliary
 power input (red), and an unpopulated header for fall-back serial
-communication.
+communication (yellow).
 
 [[pic/usb-integration-example.png]]
 
@@ -19,9 +19,9 @@ and a DB-9 connector for RS232.
 So this can avoid a whole bunch of cables and wiring complexity and PCB space
 for the RS232 transceiver. It also makes the setup less prone to errors and
 easier to use. But the integration of USB has its own complexity and came with
-some sunrises for me, regarding what needs to be done.
+some surprises for me, regarding what needs to be done.
 
-Here I want to share some experience, and give a starting points for other
+Here I want to share some experience, and give a starting point for other
 makers, who want to dive into this topic of adding USB to their projects.
 
 Overview
@@ -29,7 +29,7 @@ Overview
 There are a couple of points to think about when adding USB to an ESP32-C3 or
 ESP32-S3 based project, which both have native USB support.
 
-The first question that needs to be answer is what kind of connector to place
+The first question that needs to be answered is what kind of connector to place
 on the board. I decided for USB-C, as the orientation doesn't matter when
 plugging in. Unfortunately, it turned out that USB-C connectors are different
 and more complex regarding integration than the micro-USB connectors.
@@ -137,20 +137,21 @@ Silicon Labs recommends to add 15 Ohm serial resistors to the USB data lines
 close to the EFM32 micro-controller. Their application note AN0046 also point
 out that these resistors are used as terminators for the USB bus.
 Unfortunately, the Espressif documentation is less clear on that point. But as
-written above, a web page points out that R should be zero Ohm, and C can be
-left out completely.
+written above, the hardware guidelines web page points out that R should be
+zero Ohm, and C can be left out completely.
 
 Transient voltage surge protection
 ----------------------------------
 External interfaces always yield the risk that a high voltage spike could be
 introduced via the port to the micro-controller and kill its internal circuits.
 Therefore, adding special TVS (transient voltage surge) diodes is highly
-recommended to make sure a that high voltages are filtered out before they can
-travel to the micro-controller.
+recommended to make sure that high voltage spikes are filtered out before they
+can travel to the micro-controller.
 
 Therefore, TVS diodes are highly recommended to protect the micro-controller
 and other sensitive parts on your PCB. You can choose between individual diodes
-or bigger parts that include multiple devices.
+or bigger parts that include multiple devices. Anyway, place the TVS diode
+close to the USB connector.
 
 I found the following ones that I have used and plan to reuse:
 
@@ -162,7 +163,7 @@ use it for 1-wire busses.
 
 2) TPD4E02B04 from TI: this device has 4 diodes and traces can be routed
   underneath the device without creating stubs. This one is great for USB-C as
-it can cover data and CC lines wit a single device, if you connect the data
+it can cover data and CC lines with a single device, if you connect the data
 lines together and only use a single set of data lines. The JLCPCB part number
 is C106794. Below is the schematics for using this part.
 
@@ -183,13 +184,13 @@ Data line routing
 -----------------
 The data lines must be routed in parallel, and there must be no stubs on these
 PCB traces, due to the high frequency of the USB signal on the bus.
-Additionally, the ESP only has only one pair for the USB data lines,
-but there are 2 pairs on the USB-C socket, which is discussed below.
+Additionally, the ESP has only one pair of USB data lines,
+but there are two pairs on the USB-C connector, which is discussed below.
 
 Routing the data traces from the connector to the micro-controller is the most
 important task. To do this, I recommend following steps:
 1) Place the USB connector and the micro-controller as close as possible
-together.
+together, to make routing easier.
 2) Plan for a keep-out zone around the traces. I.e. do not place any other
 parts close to these traces, except those explicitly required (see below).
 3) Place the USB traces on the top layer with a dedicated ground layer below
