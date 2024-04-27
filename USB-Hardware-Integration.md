@@ -180,6 +180,13 @@ connections on that board.  So don't worry too much about signal routing for
 full-speed USB. Nevertheless, I would not recommend this device, as it does not
 allow nice routing, as the TPD4E02B04 does.
 
+Additionally, Texas Instruments recommends to add 10nF capacitors to the 4 Vbus
+lines close to the USB-C connector for USB-PD. There seem to some USB-PD power
+supplies available that apply 20V to Vbus even when not connected. This
+behavior does not conform to the standard and can cause damages while
+connecting. For compliant USB-PD chargers and regular USB chargers this does
+not seem to be necessary.
+
 Data line routing
 -----------------
 The data lines must be routed in parallel, and there must be no stubs on these
